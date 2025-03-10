@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_list parent="" relationship="" sys_domain="global" table="x_getzo_agile_assi_developer_capacity" version="2" view="">
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>developer</element>
+            <list_id display_value="x_getzo_agile_assi_developer_capacity" element="NULL" name="x_getzo_agile_assi_developer_capacity" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">5603024c87d02610ee0c322d0ebb3509</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>0</position>
+            <sum>false</sum>
+            <sys_created_by>desmond@getzolutions.com</sys_created_by>
+            <sys_created_on>2025-03-10 16:38:11</sys_created_on>
+            <sys_id>5a03024c87d02610ee0c322d0ebb350b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+            <sys_updated_on>2025-03-10 16:38:11</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>sprint</element>
+            <list_id display_value="x_getzo_agile_assi_developer_capacity" element="NULL" name="x_getzo_agile_assi_developer_capacity" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">5603024c87d02610ee0c322d0ebb3509</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>1</position>
+            <sum>false</sum>
+            <sys_created_by>desmond@getzolutions.com</sys_created_by>
+            <sys_created_on>2025-03-10 16:38:11</sys_created_on>
+            <sys_id>9203024c87d02610ee0c322d0ebb350c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+            <sys_updated_on>2025-03-10 16:38:11</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>days_available_in_the_sprint</element>
+            <list_id display_value="x_getzo_agile_assi_developer_capacity" element="NULL" name="x_getzo_agile_assi_developer_capacity" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">5603024c87d02610ee0c322d0ebb3509</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>2</position>
+            <sum>false</sum>
+            <sys_created_by>desmond@getzolutions.com</sys_created_by>
+            <sys_created_on>2025-03-10 16:38:11</sys_created_on>
+            <sys_id>9603024c87d02610ee0c322d0ebb350c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+            <sys_updated_on>2025-03-10 16:38:11</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>equivalent_hours</element>
+            <list_id display_value="x_getzo_agile_assi_developer_capacity" element="NULL" name="x_getzo_agile_assi_developer_capacity" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">5603024c87d02610ee0c322d0ebb3509</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>3</position>
+            <sum>false</sum>
+            <sys_created_by>desmond@getzolutions.com</sys_created_by>
+            <sys_created_on>2025-03-10 16:38:11</sys_created_on>
+            <sys_id>9a03024c87d02610ee0c322d0ebb350c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+            <sys_updated_on>2025-03-10 16:38:11</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>remaining_working_hours</element>
+            <list_id display_value="x_getzo_agile_assi_developer_capacity" element="NULL" name="x_getzo_agile_assi_developer_capacity" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">5603024c87d02610ee0c322d0ebb3509</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>4</position>
+            <sum>false</sum>
+            <sys_created_by>desmond@getzolutions.com</sys_created_by>
+            <sys_created_on>2025-03-10 16:38:11</sys_created_on>
+            <sys_id>9e03024c87d02610ee0c322d0ebb350c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+            <sys_updated_on>2025-03-10 16:38:11</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>capacity</element>
+            <list_id display_value="x_getzo_agile_assi_developer_capacity" element="NULL" name="x_getzo_agile_assi_developer_capacity" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">5603024c87d02610ee0c322d0ebb3509</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>5</position>
+            <sum>false</sum>
+            <sys_created_by>desmond@getzolutions.com</sys_created_by>
+            <sys_created_on>2025-03-10 16:38:11</sys_created_on>
+            <sys_id>9203024c87d02610ee0c322d0ebb350d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+            <sys_updated_on>2025-03-10 16:38:11</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>number_of_days_in_sprint</element>
+            <list_id display_value="x_getzo_agile_assi_developer_capacity" element="NULL" name="x_getzo_agile_assi_developer_capacity" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">5603024c87d02610ee0c322d0ebb3509</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>6</position>
+            <sum>false</sum>
+            <sys_created_by>desmond@getzolutions.com</sys_created_by>
+            <sys_created_on>2025-03-10 16:38:11</sys_created_on>
+            <sys_id>9603024c87d02610ee0c322d0ebb350d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+            <sys_updated_on>2025-03-10 16:38:11</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element/>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <name>x_getzo_agile_assi_developer_capacity</name>
+            <parent/>
+            <position/>
+            <relationship/>
+            <sum>false</sum>
+            <sys_class_name>sys_ui_list</sys_class_name>
+            <sys_created_by>desmond@getzolutions.com</sys_created_by>
+            <sys_created_on>2025-03-10 16:38:11</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5603024c87d02610ee0c322d0ebb3509</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_getzo_agile_assi_developer_capacity</sys_name>
+            <sys_package display_value="Agile Assist" source="x_getzo_agile_assi">073439a9874c921461b263973cbb35c3</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Agile Assist">073439a9874c921461b263973cbb35c3</sys_scope>
+            <sys_update_name>sys_ui_list_x_getzo_agile_assi_developer_capacity_null</sys_update_name>
+            <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+            <sys_updated_on>2025-03-10 16:38:11</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_list>
+    </sys_ui_list>
+</record_update>

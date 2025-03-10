@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_getzo_agile_assi.SprintMeetingUtils</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>SprintMeetingUtils</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var SprintMeetingUtils = Class.create();
+SprintMeetingUtils.prototype = {
+    initialize: function(sprintMeetingRecSysId) {
+		this.sprintMeetingRec = new GlideRecord("x_getzo_agile_assi_sprint_meetings");
+		this.sprintMeetingRec.get(sprintMeetingRecSysId);
+    },
+	
+	getNameOfMeeting:function(){
+		return this.sprintMeetingRec.name_of_meeting;
+	},
+
+	getSprint:function(){
+		return this.sprintMeetingRec.sprint;
+	},
+	
+	getOccurrence:function(){
+		return this.sprintMeetingRec.occurrence;
+	},
+	
+	getDuration:function(){
+		return parseFloat(this.sprintMeetingRec.duration_hrs);
+	},
+	
+	getTotals:function(){
+		return this.sprintMeetingRec.totals;
+	},
+	
+	calculateIndividualSprintMeetingTotal:function(){
+		var total = this.getOccurrence() * this.getDuration();
+		return parseFloat(total);
+	},
+	
+	getSprintGroup:function(){
+		return this.sprintMeetingRec.sprint.assignment_group;
+	},
+	
+	
+	
+    type: 'SprintMeetingUtils'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2024-08-20 16:18:50</sys_created_on>
+        <sys_id>bd6da9cf87485214ee0c322d0ebb3533</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>SprintMeetingUtils</sys_name>
+        <sys_package display_value="Agile Assist" source="x_getzo_agile_assi">073439a9874c921461b263973cbb35c3</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Agile Assist">073439a9874c921461b263973cbb35c3</sys_scope>
+        <sys_update_name>sys_script_include_bd6da9cf87485214ee0c322d0ebb3533</sys_update_name>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2024-08-20 17:33:51</sys_updated_on>
+    </sys_script_include>
+</record_update>
