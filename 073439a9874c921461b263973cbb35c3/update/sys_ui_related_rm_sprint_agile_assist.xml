@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_related sys_domain="global" table="rm_sprint" version="2" view="Agile_Assist">
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <list_id display_value="Sprint - Agile Assist" name="rm_sprint" related_list="NULL" sys_domain="global" view="828bed4f87485214ee0c322d0ebb351e">c1b5d97f87085210ee0c322d0ebb3585</list_id>
+            <order_by/>
+            <position>0</position>
+            <related_list>x_getzo_agile_assi_sprint_meetings.sprint</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>desmond@getzolutions.com</sys_created_by>
+            <sys_created_on>2024-08-22 22:30:29</sys_created_on>
+            <sys_id>4db5d97f87085210ee0c322d0ebb3586</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+            <sys_updated_on>2024-08-22 22:30:29</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <list_id display_value="Sprint - Agile Assist" name="rm_sprint" related_list="NULL" sys_domain="global" view="828bed4f87485214ee0c322d0ebb351e">c1b5d97f87085210ee0c322d0ebb3585</list_id>
+            <order_by/>
+            <position>1</position>
+            <related_list>x_getzo_agile_assi_developer_capacity.sprint</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>desmond@getzolutions.com</sys_created_by>
+            <sys_created_on>2024-08-22 22:30:29</sys_created_on>
+            <sys_id>85b5d97f87085210ee0c322d0ebb3587</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+            <sys_updated_on>2024-08-22 22:30:29</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list action="INSERT_OR_UPDATE">
+            <calculated_name>Sprint - Agile Assist</calculated_name>
+            <filter/>
+            <name>rm_sprint</name>
+            <order_by/>
+            <position/>
+            <related_list/>
+            <sys_class_name>sys_ui_related_list</sys_class_name>
+            <sys_created_by>desmond@getzolutions.com</sys_created_by>
+            <sys_created_on>2024-08-22 22:30:29</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>c1b5d97f87085210ee0c322d0ebb3585</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Sprint - Agile Assist</sys_name>
+            <sys_package display_value="Agile Assist" source="x_getzo_agile_assi">073439a9874c921461b263973cbb35c3</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Agile Assist">073439a9874c921461b263973cbb35c3</sys_scope>
+            <sys_update_name>sys_ui_related_rm_sprint_Agile_Assist</sys_update_name>
+            <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+            <sys_updated_on>2024-08-22 22:30:29</sys_updated_on>
+            <sys_user/>
+            <view display_value="Agile Assist" name="Agile_Assist">828bed4f87485214ee0c322d0ebb351e</view>
+            <view_name/>
+        </sys_ui_related_list>
+    </sys_ui_related>
+</record_update>

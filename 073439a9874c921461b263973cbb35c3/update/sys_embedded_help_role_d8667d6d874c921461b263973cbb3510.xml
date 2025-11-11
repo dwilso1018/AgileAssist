@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>1000</order>
+        <role display_value="x_getzo_agile_assi.developer_capacity_user" name="x_getzo_agile_assi.developer_capacity_user">18667d6d874c921461b263973cbb350f</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2024-08-16 01:06:56</sys_created_on>
+        <sys_id>d8667d6d874c921461b263973cbb3510</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>18667d6d874c921461b263973cbb350f</sys_name>
+        <sys_package display_value="Agile Assist" source="x_getzo_agile_assi">073439a9874c921461b263973cbb35c3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Agile Assist">073439a9874c921461b263973cbb35c3</sys_scope>
+        <sys_update_name>sys_embedded_help_role_d8667d6d874c921461b263973cbb3510</sys_update_name>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2024-08-16 01:06:56</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>

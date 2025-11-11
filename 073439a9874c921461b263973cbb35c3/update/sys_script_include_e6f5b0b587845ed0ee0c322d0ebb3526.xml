@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_getzo_agile_assi.AgileAssistDeveloperCapacityUtil</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>AgileAssistDeveloperCapacityUtil</name>
+        <sandbox_callable>true</sandbox_callable>
+        <script><![CDATA[var AgileAssistDeveloperCapacityUtil = Class.create();
+AgileAssistDeveloperCapacityUtil.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+
+    getEquivalentHours: function() {
+        var devCapRecSysId = this.getParameter('sysparm_devCapRecSysId');
+        var equivalentHours = new x_getzo_agile_assi.AgileAssistCalculations(devCapRecSysId).getEquivalentHours();
+        return equivalentHours;
+    },
+
+    getAvailableDevs: function() {
+        var assignmentGroup;
+        var sprint = this.getParameter('sysparm_sprint');  // Current sprint ID
+        var sprintRec = new GlideRecord("rm_sprint");
+        sprintRec.addQuery("sys_id", sprint);
+        sprintRec.query();
+        if (sprintRec.next()) {
+            assignmentGroup = sprintRec.assignment_group;
+        }
+
+        var grpMembers = [];
+        var grpMemberRec = new GlideRecord("sys_user_grmember");
+        grpMemberRec.addQuery("group", assignmentGroup);
+        grpMemberRec.query();
+
+        while (grpMemberRec.next()) {
+            grpMembers.push(grpMemberRec.user.sys_id.toString());
+        }
+
+        var filteredGrpMembers = [];
+
+        for (var i in grpMembers) {
+            var devCap = new GlideRecord("x_getzo_agile_assi_developer_capacity");
+            devCap.addQuery("developer", grpMembers[i]);
+            devCap.addQuery("sprint", sprint);  // Only check against the current sprint
+            devCap.query();
+
+            if (!devCap.hasNext()) {
+                // Only add developers who do NOT already have a record in this sprint
+                filteredGrpMembers.push(grpMembers[i]);
+            }
+        }
+
+        var session = gs.getSession();
+        session.putClientData("devs", filteredGrpMembers);
+        return filteredGrpMembers;
+    },
+
+    type: 'AgileAssistDeveloperCapacityUtil'
+});
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2024-08-16 15:04:44</sys_created_on>
+        <sys_id>e6f5b0b587845ed0ee0c322d0ebb3526</sys_id>
+        <sys_mod_count>19</sys_mod_count>
+        <sys_name>AgileAssistDeveloperCapacityUtil</sys_name>
+        <sys_package display_value="Agile Assist" source="x_getzo_agile_assi">073439a9874c921461b263973cbb35c3</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Agile Assist">073439a9874c921461b263973cbb35c3</sys_scope>
+        <sys_update_name>sys_script_include_e6f5b0b587845ed0ee0c322d0ebb3526</sys_update_name>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2025-03-08 00:59:55</sys_updated_on>
+    </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>e6f5b0b587845ed0ee0c322d0ebb3526</id>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2025-03-08 00:59:55</sys_created_on>
+        <sys_id>aa19505fc3002a14e5529e8f050131dc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2025-03-08 00:59:55</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

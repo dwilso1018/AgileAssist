@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="67c5f921878c921461b263973cbb3538" label="Developer Capacity" max_length="40" name="x_getzo_agile_assi_developer_capacity" type="collection">
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element calculation="(function calculatedFieldValue(current) {&#13;&#10;&#13;&#10;    // Add your code here&#13;&#10;    return new x_getzo_agile_assi.AgileAssistCalculations(current.sys_id).getEquivalentHours(); // return the calculated value&#13;&#10;&#13;&#10;})(current);" label="Equivalent Hours" max_length="40" name="equivalent_hours" type="integer" virtual="true"/>
+        <element label="Days Available in the Sprint" max_length="40" name="days_available_in_the_sprint" type="integer"/>
+        <element calculation="(function calculatedFieldValue(current) {&#13;&#10;&#13;&#10;&#9;// Add your code here&#13;&#10;&#9;return new x_getzo_agile_assi.AgileAssistCalculations(current.sys_id).getIndividualCapacity();  // return the calculated value&#13;&#10;  &#13;&#10;&#13;&#10;})(current);" label="Individual Capacity" max_length="15" name="capacity" type="percent_complete" virtual="true"/>
+        <element label="Sprint" max_length="32" name="sprint" reference="rm_sprint" reference_floats="true" type="reference"/>
+        <element label="Developer" max_length="32" name="developer" reference="sys_user" reference_qual="javascript:'sys_idIN' + gs.getSession().getClientData(&quot;devs&quot;)" type="reference" use_reference_qualifier="advanced"/>
+        <element calculation="(function calculatedFieldValue(current) {&#13;&#10;&#13;&#10;&#9;// Add your code here&#13;&#10;&#9;return new x_getzo_agile_assi.AgileAssistCalculations(&quot;0a3ef84b87c45214ee0c322d0ebb35af&quot;).getDaysInTheSprint();  // return the calculated value&#13;&#10;&#13;&#10;})(current);" label="Number of Days in Sprint" max_length="40" name="number_of_days_in_sprint" type="integer" virtual="true"/>
+        <element calculation="(function calculatedFieldValue(current) {&#13;&#10;&#13;&#10;&#9;// Add your code here&#13;&#10;&#9;return new x_getzo_agile_assi.AgileAssistCalculations(current.sys_id).getRemainingWorkingHours();  // return the calculated value&#13;&#10;&#13;&#10;})(current);" label="Remaining Working Hours" max_length="20" name="remaining_working_hours" type="decimal" virtual="true"/>
+        <index name="index">
+            <element name="developer"/>
+        </index>
+        <index name="index2">
+            <element name="sprint"/>
+        </index>
+    </element>
+</database>

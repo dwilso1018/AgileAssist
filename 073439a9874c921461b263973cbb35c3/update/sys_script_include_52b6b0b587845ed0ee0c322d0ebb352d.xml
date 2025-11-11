@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_getzo_agile_assi.AgileAssistCalculations</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>AgileAssistCalculations</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var AgileAssistCalculations = Class.create();
+AgileAssistCalculations.prototype = {
+    initialize: function(devCapSysId) {
+        this.devCapRec = new GlideRecord("x_getzo_agile_assi_developer_capacity");
+        this.devCapRec.get(devCapSysId);
+    },
+
+    getSprint: function() {
+        return this.devCapRec.sprint;
+    },
+
+    getDeveloper: function() {
+        return this.devCapRec.developer;
+    },
+
+    getFinalTotalsSprintMeetings: function() {
+        var sprintMeetingRec = new GlideRecord("x_getzo_agile_assi_sprint_meetings");
+        sprintMeetingRec.addQuery("sprint", this.getSprint());
+        sprintMeetingRec.query();
+
+        var total = 0;
+        while (sprintMeetingRec.next()) {
+            total += sprintMeetingRec.totals;
+        }
+        return parseFloat(total);
+    },
+
+    getSprintGroup: function() {
+        return this.devCapRec.sprint.assignment_group;
+    },
+
+    getDaysAvailableInSprint: function() {
+        return this.devCapRec.days_available_in_the_sprint;
+    },
+
+    getSprintGroupAssignmentMembers: function() {
+        var grpMembers = [];
+        var grpMemberRec = new GlideRecord("sys_user_grmember");
+        grpMemberRec.addQuery("group", this.getSprintGroup());
+        //grpMemberRec.addQuery("user!=" + this.getDeveloper());
+        grpMemberRec.query();
+
+        while (grpMemberRec.next()) {
+            grpMembers.push(grpMemberRec.user.sys_id.toString());
+        }
+
+        for (var i in grpMembers) {
+            //Check to if the developer has a record already
+            var devCap = new GlideRecord("x_getzo_agile_assi_developer_capacity");
+            devCap.addQuery("developer", grpMembers[i]);
+            devCap.query();
+
+            if (devCap.next()) {
+                //Remove entry from array
+                grpMembers.splice(i, 1);
+            }
+        }
+
+        return grpMembers;
+    },
+
+    getDaysInTheSprint: function() {
+        /*
+        Monday = 1
+        Tuesday = 2
+        Wednesday = 3
+        Thursday = 4
+        Friday = 5
+        Saturday = 6
+        Sunday = 7
+        */
+        var startDate = new GlideDateTime(this.getSprintStartDate());
+        var endDate = new GlideDateTime(this.getSprintEndDate());
+
+        var daysDifference = 0;
+        var currentDate = new GlideDateTime(startDate);
+
+        var holidayStrings = [
+            "2025-01-01", // New Year's Day
+            "2025-01-20", // MLK Day
+            "2025-02-17", // Presidents Day
+            "2025-05-26", // Memorial Day
+            "2025-07-04", // Independence Day
+            "2025-09-01", // Labor Day
+            "2025-11-27", // Thanksgiving
+            "2025-11-28", // Day after Thanksgiving
+            "2025-12-25" // Christmas Day
+        ];
+
+        // Convert holiday strings into GlideDate objects
+        var holidayDates = {};
+        for (var i = 0; i < holidayStrings.length; i++) {
+            var gd = new GlideDate();
+            gd.setDisplayValue(holidayStrings[i]);
+            holidayDates[gd.getValue()] = true;
+        }
+
+        while (currentDate.compareTo(endDate) <= 0) { // Change '<' to '<=' to include end date
+            // Exclude weekends (Saturday and Sunday)
+            if (currentDate.getDayOfWeekUTC() != 6 && currentDate.getDayOfWeekUTC() != 7) {
+                var currentDateStr = currentDate.getDate().getValue();
+                if (!holidayDates[currentDateStr]) {
+                    daysDifference++;
+                }
+            }
+            currentDate.addDaysUTC(1);
+        }
+
+        return daysDifference;
+    },
+
+    getEquivalentHours: function() {
+        var equivalentHours = this.getDaysAvailableInSprint() * 8;
+        return parseInt(equivalentHours);
+    },
+
+    getRemainingWorkingHours: function() {
+        var remainingHours = this.getTotalWorkingHours() - this.getFinalTotalsSprintMeetings();
+        return parseFloat(remainingHours);
+    },
+
+    getIndividualCapacity: function() {
+        var individualCapacity = (this.getRemainingWorkingHours() / this.getTotalWorkingHours()) * 100;
+        return parseFloat(individualCapacity);
+    },
+
+    getSprintStartDate: function() {
+        return this.devCapRec.sprint.start_date;
+    },
+
+    getSprintEndDate: function() {
+        return this.devCapRec.sprint.end_date;
+    },
+
+    getSprintNumber: function() {
+        return this.devCapRec.sprint.number;
+    },
+
+    getTotalWorkingHours: function() {
+        return this.getDaysInTheSprint() * 8;
+    },
+
+    getHoursLost: function() {
+
+    },
+
+    getTeamsSprintCapacity: function() {
+        return ((this.getRemainingWorkingHours() / this.getTotalWorkingHours()) * 100);
+    },
+
+    type: 'AgileAssistCalculations'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2024-08-16 15:07:43</sys_created_on>
+        <sys_id>52b6b0b587845ed0ee0c322d0ebb352d</sys_id>
+        <sys_mod_count>54</sys_mod_count>
+        <sys_name>AgileAssistCalculations</sys_name>
+        <sys_package display_value="Agile Assist" source="x_getzo_agile_assi">073439a9874c921461b263973cbb35c3</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Agile Assist">073439a9874c921461b263973cbb35c3</sys_scope>
+        <sys_update_name>sys_script_include_52b6b0b587845ed0ee0c322d0ebb352d</sys_update_name>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2025-03-21 16:03:47</sys_updated_on>
+    </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>52b6b0b587845ed0ee0c322d0ebb352d</id>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2025-03-10 17:44:05</sys_created_on>
+        <sys_id>e312da4087542610ee0c322d0ebb3545</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2025-03-10 17:44:05</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>
