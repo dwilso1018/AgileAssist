@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="7c99f525878c921461b263973cbb358c" label="Sprint Meetings" max_length="40" name="x_getzo_agile_assi_sprint_meetings" type="collection">
+        <element label="Sprint" max_length="32" name="sprint" reference="rm_sprint" type="reference"/>
+        <element calculation="(function calculatedFieldValue(current) {&#13;&#10;&#13;&#10;&#9;// Add your code here&#13;&#10;&#9;return new x_getzo_agile_assi.SprintMeetingUtils(current.sys_id).calculateIndividualSprintMeetingTotal();  // return the calculated value&#13;&#10;&#13;&#10;})(current);" label="Totals" max_length="20" name="totals" type="decimal" virtual="true"/>
+        <element label="Occurrence" max_length="40" name="occurrence" type="integer"/>
+        <element label="Duration (Hrs)" max_length="20" name="duration_hrs" type="decimal"/>
+        <element label="Name of Meeting" max_length="160" name="name_of_meeting" type="string"/>
+        <index name="index">
+            <element name="sprint"/>
+        </index>
+    </element>
+</database>
